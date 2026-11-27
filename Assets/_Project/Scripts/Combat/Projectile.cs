@@ -3,250 +3,187 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class Projectile : MonoBehaviour
 {
-    // ============================================================
-    // PROJECTILE SETTINGS
-    // ============================================================
+    public enum Faction
+    {
+        Player,
+        Enemy
+    }
 
     [Header("Projectile")]
-
+    [SerializeField] private Faction faction = Faction.Player;
     [SerializeField] private float mass = 0.25f;
-
-    [Tooltip("Initial velocity added when the projectile is fired.")]
     [SerializeField] private float launchSpeed = 14f;
-
     [SerializeField] private float lifetime = 3f;
-
     [SerializeField] private int damage = 1;
 
-
-    // ============================================================
-    // PHYSICS
-    // ============================================================
-
     [Header("Physics")]
-
-    [Tooltip("Maximum acceleration caused by external forces such as gravity.")]
     [SerializeField] private float maxAcceleration = 20f;
-
-    [Tooltip("Maximum projectile speed.")]
     [SerializeField] private float maxSpeed = 20f;
-
-
-    // ============================================================
-    // STATE
-    // ============================================================
 
     private Rigidbody2D rb;
 
     private Vector2 velocity;
     private Vector2 acceleration;
-
     private Vector2 netForce;
     private Vector2 pendingExternalForce;
 
     private bool initialized;
+    private bool hasHit;
 
-
-    // ============================================================
-    // INITIALIZATION
-    // ============================================================
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
 
-        rb.bodyType =
-            RigidbodyType2D.Kinematic;
-
-        rb.gravityScale =
-            0f;
-
-        rb.useFullKinematicContacts =
-            true;
+        rb.bodyType = RigidbodyType2D.Kinematic;
+        rb.gravityScale = 0f;
+        rb.useFullKinematicContacts = true;
     }
 
 
     private void Start()
     {
-        Destroy(
-            gameObject,
-            lifetime
-        );
+        Destroy(gameObject, lifetime);
+    }
+
+
+    // Existing player shooting code remains compatible.
+    public void Initialize(Vector2 direction)
+    {
+        Initialize(direction, faction);
     }
 
 
     public void Initialize(
-        Vector2 direction)
+        Vector2 direction,
+        Faction projectileFaction)
     {
-        if (direction.sqrMagnitude <= 0.001f)
-        {
-            direction =
-                Vector2.up;
-        }
+        faction = projectileFaction;
 
+        if (direction.sqrMagnitude < 0.0001f)
+        {
+            direction = Vector2.up;
+        }
 
         direction.Normalize();
 
+        velocity = direction * GetLaunchSpeed();
 
-        velocity =
-            direction *
-            launchSpeed;
+        float angle = Mathf.Atan2(
+            direction.y,
+            direction.x
+        ) * Mathf.Rad2Deg - 90f;
 
+        transform.rotation = Quaternion.Euler(
+            0f,
+            0f,
+            angle
+        );
 
-        /*
-         * Rotate projectile to face travel direction.
-         *
-         * If your projectile sprite points UP by default,
-         * this is correct.
-         */
-        float angle =
-            Mathf.Atan2(
-                direction.y,
-                direction.x
-            ) *
-            Mathf.Rad2Deg -
-            90f;
-
-
-        transform.rotation =
-            Quaternion.Euler(
-                0f,
-                0f,
-                angle
-            );
-
-
-        initialized =
-            true;
+        initialized = true;
     }
 
-
-    // ============================================================
-    // PHYSICS UPDATE
-    // ============================================================
 
     private void FixedUpdate()
     {
-        if (!initialized)
+        if (!initialized || hasHit)
             return;
 
+        float dt = Time.fixedDeltaTime;
 
-        float deltaTime =
-            Time.fixedDeltaTime;
+        netForce = pendingExternalForce;
 
-
-        netForce =
-            pendingExternalForce;
-
-
-        pendingExternalForce =
-            Vector2.zero;
-
-
-        IntegratePhysics(
-            deltaTime
-        );
-    }
-
-
-    // ============================================================
-    // EXTERNAL FORCE
-    // ============================================================
-
-    public void AddExternalForce(
-        Vector2 force)
-    {
-        pendingExternalForce +=
-            force;
-    }
-
-
-    // ============================================================
-    // PHYSICS INTEGRATION
-    // ============================================================
-
-    private void IntegratePhysics(
-        float deltaTime)
-    {
-        float safeMass =
-            Mathf.Max(
-                mass,
-                0.001f
-            );
-
+        pendingExternalForce = Vector2.zero;
 
         // F = ma
-        acceleration =
-            netForce /
-            safeMass;
+        acceleration = netForce /
+            Mathf.Max(mass, 0.001f);
 
+        acceleration = Vector2.ClampMagnitude(
+            acceleration,
+            maxAcceleration
+        );
 
-        acceleration =
-            Vector2.ClampMagnitude(
-                acceleration,
-                maxAcceleration
-            );
+        // v = v + a * dt
+        velocity += acceleration * dt;
 
+        velocity = Vector2.ClampMagnitude(
+            velocity,
+            maxSpeed
+        );
 
-        // v = v + aΔt
-        velocity +=
-            acceleration *
-            deltaTime;
-
-
-        velocity =
-            Vector2.ClampMagnitude(
-                velocity,
-                maxSpeed
-            );
-
-
-        // x = x + vΔt
-        Vector2 newPosition =
-            rb.position +
-            velocity *
-            deltaTime;
-
-
+        // x = x + v * dt
         rb.MovePosition(
-            newPosition
+            rb.position + velocity * dt
         );
     }
 
 
-    // ============================================================
-    // COLLISION
-    // ============================================================
-
-    private void OnTriggerEnter2D(
-        Collider2D other)
+    public void AddExternalForce(Vector2 force)
     {
-        BaseEnemy enemy =
-            other.GetComponentInParent<BaseEnemy>();
+        pendingExternalForce += force;
+    }
 
 
-        if (enemy == null)
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (!initialized || hasHit)
             return;
 
+        if (faction == Faction.Player)
+        {
+            BaseEnemy enemy =
+                other.GetComponentInParent<BaseEnemy>();
 
-        enemy.TakeDamage(
-            damage
-        );
+            if (enemy == null)
+                return;
 
+            hasHit = true;
 
-        Destroy(
-            gameObject
-        );
+            enemy.TakeDamage(damage);
+        }
+        else
+        {
+            PlayerHealth player =
+                other.GetComponentInParent<PlayerHealth>();
+
+            if (player == null)
+                return;
+
+            hasHit = true;
+
+            player.TakeDamage(damage);
+        }
+
+        Destroy(gameObject);
     }
 
 
-    // ============================================================
-    // PHYSICS DATA
-    // ============================================================
+    public float GetLaunchSpeed()
+    {
+        return Mathf.Clamp(
+            launchSpeed,
+            0f,
+            Mathf.Max(0f, maxSpeed)
+        );
+    }
+
 
     public Vector2 GetVelocity()
     {
         return velocity;
+    }
+
+
+    public Vector2 GetAcceleration()
+    {
+        return acceleration;
+    }
+
+
+    public Vector2 GetMomentum()
+    {
+        return mass * velocity;
     }
 
 

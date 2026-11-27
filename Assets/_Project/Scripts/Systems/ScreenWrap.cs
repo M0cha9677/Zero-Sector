@@ -1,88 +1,41 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody2D))]
+[DefaultExecutionOrder(-100)]
 public class ScreenWrap : MonoBehaviour
 {
-    [Header("Wrap Bounds")]
-    [SerializeField] private BoxCollider2D bounds;
-
-   
-
     private Rigidbody2D rb;
 
-    private float minX;
-    private float minY;
-    private float maxX;
-    private float maxY;
-
-    private float width;
-    private float height;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
     }
 
-    private void Start()
+
+    private void LateUpdate()
     {
-        if (bounds == null)
-        {
-            Debug.LogError("ScreenWrap requires a bounds BoxCollider2D.");
-            enabled = false;
+        Vector2 currentPosition = rb != null
+            ? rb.position
+            : (Vector2)transform.position;
+
+        Vector2 wrappedPosition =
+            ToroidalWorld.WrapPosition(currentPosition);
+
+        if (wrappedPosition == currentPosition)
             return;
-        }
 
-        Bounds b = bounds.bounds;
-
-        minX = b.min.x;
-        minY = b.min.y;
-
-        maxX = b.max.x;
-        maxY = b.max.y;
-
-        width = maxX - minX;
-        height = maxY - minY;
-    }
-
-    private void FixedUpdate()
-    {
-        Vector2 position = rb.position;
-
-        bool wrapped = false;
-
-        // --------------------------------------------------------
-        // Horizontal wrapping
-        // --------------------------------------------------------
-
-        if (position.x > maxX)
+        // Teleport the physics body without modifying
+        // the object's manually calculated velocity.
+        if (rb != null)
         {
-            position.x -= width;
-            wrapped = true;
-        }
-        else if (position.x < minX)
-        {
-            position.x += width;
-            wrapped = true;
+            rb.position = wrappedPosition;
         }
 
-        // --------------------------------------------------------
-        // Vertical wrapping
-        // --------------------------------------------------------
-
-        if (position.y > maxY)
-        {
-            position.y -= height;
-            wrapped = true;
-        }
-        else if (position.y < minY)
-        {
-            position.y += height;
-            wrapped = true;
-        }
-
-        if (wrapped)
-        {
-            rb.position = position;
-        }
+        // Keep the visual transform synchronized.
+        transform.position = new Vector3(
+            wrappedPosition.x,
+            wrappedPosition.y,
+            transform.position.z
+        );
     }
 }

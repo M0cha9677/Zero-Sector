@@ -61,6 +61,8 @@ public class PlayerController : MonoBehaviour
     private PlayerStats stats;
     private Rigidbody2D rb;
 
+    public bool IsThrusting => moveInput.sqrMagnitude > 0.001f;
+
 
     // ============================================================
     // INPUT

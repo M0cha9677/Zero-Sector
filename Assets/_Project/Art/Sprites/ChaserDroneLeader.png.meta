@@ -1,10 +1,13 @@
 fileFormatVersion: 2
-guid: 6e65a1207457f934a83b25762b04f51f
+guid: 993b07f7f38b6174daac4c6870410113
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1403630818877167103
-    second: Space Background_0
+      213: 386370640299988775
+    second: ChaserDroneLeader_0
+  - first:
+      213: 2501269806618666489
+    second: ChaserDroneLeader_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -40,20 +43,20 @@ TextureImporter:
     filterMode: 0
     aniso: 1
     mipBias: 0
-    wrapU: 0
-    wrapV: 0
-    wrapW: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
   spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 0
+  spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 128
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 0
+  spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationDetail: -1
@@ -113,13 +116,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Space Background_0
+      name: ChaserDroneLeader_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 256
-        height: 256
+        x: 109
+        y: 216
+        width: 23
+        height: 9
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +131,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 10a290df43d458ce0800000000000000
-      internalID: -1403630818877167103
+      spriteID: 72798bedc0aac5500800000000000000
+      internalID: 386370640299988775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChaserDroneLeader_1
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 23
+        width: 192
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f56ae603ab46b220800000000000000
+      internalID: 2501269806618666489
       vertices: []
       indices: 
       edges: []
@@ -148,7 +173,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Space Background_0: -1403630818877167103
+      ChaserDroneLeader_0: 386370640299988775
+      ChaserDroneLeader_1: 2501269806618666489
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,119 +1,76 @@
 using UnityEngine;
 
+[DefaultExecutionOrder(50)]
 public class WrappedCameraFollow : MonoBehaviour
 {
+    [Header("References")]
     [SerializeField] private Transform player;
-    [SerializeField] private BoxCollider2D wrapBounds;
 
-    [SerializeField] private float followSpeed = 10f;
+    [Header("Camera Settings")]
+    [SerializeField] private Vector2 offset;
 
-    private float width;
-    private float height;
+    private Rigidbody2D playerBody;
 
     private float cameraZ;
-
-    private Vector2 previousPlayerPosition;
-
-    private bool initialized;
+    private float nextSearchTime;
 
 
-    private void Start()
+    private void Awake()
     {
-        if (player == null || wrapBounds == null)
-        {
-            Debug.LogError(
-                "WrappedCameraFollow requires Player and Wrap Bounds."
-            );
-
-            enabled = false;
-            return;
-        }
-
-        Bounds bounds = wrapBounds.bounds;
-
-        width =
-            bounds.max.x -
-            bounds.min.x;
-
-        height =
-            bounds.max.y -
-            bounds.min.y;
-
         cameraZ = transform.position.z;
 
-        previousPlayerPosition =
-            player.position;
-
-        SnapToPlayer();
-
-        initialized = true;
+        CachePlayerBody();
     }
 
 
     private void LateUpdate()
     {
-        if (!initialized)
-            return;
-
-
-        Vector2 playerPosition =
-            player.position;
-
-
-        // Check whether the player wrapped.
-        float xDifference =
-            playerPosition.x -
-            previousPlayerPosition.x;
-
-        float yDifference =
-            playerPosition.y -
-            previousPlayerPosition.y;
-
-
-        bool wrapped =
-            Mathf.Abs(xDifference) > width * 0.5f ||
-            Mathf.Abs(yDifference) > height * 0.5f;
-
-
-        /*
-         * If the player wrapped, immediately move the camera
-         * to them instead of interpolating across the map.
-         */
-        if (wrapped)
+        if (player == null)
         {
-            SnapToPlayer();
-        }
-        else
-        {
-            Vector3 targetPosition =
-                new Vector3(
-                    playerPosition.x,
-                    playerPosition.y,
-                    cameraZ
-                );
+            FindPlayer();
 
-
-            transform.position =
-                Vector3.Lerp(
-                    transform.position,
-                    targetPosition,
-                    followSpeed * Time.deltaTime
-                );
+            if (player == null)
+                return;
         }
 
+        Vector2 playerPosition = playerBody != null
+            ? playerBody.position
+            : (Vector2)player.position;
 
-        previousPlayerPosition =
-            playerPosition;
+        Vector2 cameraPosition =
+            playerPosition + offset;
+
+        transform.position = new Vector3(
+            cameraPosition.x,
+            cameraPosition.y,
+            cameraZ
+        );
     }
 
 
-    private void SnapToPlayer()
+    private void FindPlayer()
     {
-        transform.position =
-            new Vector3(
-                player.position.x,
-                player.position.y,
-                cameraZ
-            );
+        if (Time.unscaledTime < nextSearchTime)
+            return;
+
+        nextSearchTime = Time.unscaledTime + 0.25f;
+
+        GameObject playerObject =
+            GameObject.FindGameObjectWithTag("Player");
+
+        if (playerObject != null)
+        {
+            player = playerObject.transform;
+
+            CachePlayerBody();
+        }
+    }
+
+
+    private void CachePlayerBody()
+    {
+        playerBody = player != null
+            ? player.GetComponent<Rigidbody2D>()
+            : null;
     }
 }

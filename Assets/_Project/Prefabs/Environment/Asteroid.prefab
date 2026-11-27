@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 3387255230385908615}
   - component: {fileID: 843334241739262223}
   - component: {fileID: 8178217047310688488}
+  - component: {fileID: 8286183064930052055}
   m_Layer: 0
   m_Name: Asteroid
   m_TagString: Untagged
@@ -192,3 +193,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlanetHazard2D
   collisionDamage: 999999
+--- !u!114 &8286183064930052055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5955354507724631108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccc4204f678aae2468f67b20afe1c5e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldGhostRenderer
+  gameplayCamera: {fileID: 0}
+  visibilityPadding: 0.2
