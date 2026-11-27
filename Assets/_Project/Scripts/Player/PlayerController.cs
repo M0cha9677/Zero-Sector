@@ -4,250 +4,621 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerController : MonoBehaviour
 {
+    // ============================================================
+    // REFERENCES
+    // ============================================================
+
     [Header("References")]
     [SerializeField] private Transform visual;
     [SerializeField] private Transform firePoint;
     [SerializeField] private GameObject bulletPrefab;
     [SerializeField] private Transform projectileParent;
 
-    [Header("Manual Movement Physics")]
-    [SerializeField] private float acceleration = 30f;
-    [SerializeField] private float deceleration = 40f;
+
+    // ============================================================
+    // MOVEMENT PHYSICS
+    // ============================================================
+
+    [Header("Movement Physics")]
+
+    [Tooltip("Mass of the player's ship.")]
+    [SerializeField] private float mass = 1f;
+
+    [Tooltip("Force produced by the ship's engines.")]
+    [SerializeField] private float thrustForce = 5f;
+
+    [Tooltip("Initial movement speed when the level begins.")]
+    [SerializeField] private float initialSpeed = 1.5f;
+
+    [Tooltip("Maximum acceleration the ship can experience.")]
+    [SerializeField] private float maxAcceleration = 8f;
+
+    [Tooltip("Maximum velocity magnitude of the ship.")]
+    [SerializeField] private float maxSpeed = 8f;
+
+
+    // ============================================================
+    // PHYSICS STATE
+    // ============================================================
+
+    private Vector2 velocity;
+    private Vector2 acceleration;
+    private Vector2 momentum;
+
+    private Vector2 netForce;
+
+    /*
+     * External forces such as gravity wells are stored here
+     * until the next FixedUpdate.
+     */
+    private Vector2 pendingExternalForce;
+
+
+    // ============================================================
+    // COMPONENTS
+    // ============================================================
 
     private PlayerStats stats;
     private Rigidbody2D rb;
 
+
+    // ============================================================
+    // INPUT
+    // ============================================================
+
     private Vector2 moveInput;
 
-    // Direction the ship last moved/faced.
-    private Vector2 moveDirection = Vector2.down;
+    /*
+     * Default direction gives the ship an initial direction
+     * when the level begins.
+     */
+    private Vector2 moveDirection =
+        Vector2.down;
 
-    // Velocity calculated by OUR physics code.
-    private Vector2 velocity;
+
+    // ============================================================
+    // COOLDOWNS
+    // ============================================================
 
     private float fireCooldownTimer;
     private float dashCooldownTimer;
-    private float dashTimer;
 
-    private bool isDashing;
-    private Vector2 dashDirection;
 
+    // ============================================================
+    // INITIALIZATION
+    // ============================================================
 
     private void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
-        stats = GetComponent<PlayerStats>();
+        rb =
+            GetComponent<Rigidbody2D>();
 
-        // Unity will no longer dynamically simulate this Rigidbody.
-        rb.bodyType = RigidbodyType2D.Kinematic;
-        rb.gravityScale = 0f;
+        stats =
+            GetComponent<PlayerStats>();
+
+
+        
+        rb.bodyType =
+            RigidbodyType2D.Kinematic;
+
+        rb.gravityScale =
+            0f;
+
+        rb.useFullKinematicContacts =
+            true;
     }
 
 
-    // =========================================================
-    // INPUT
-    // =========================================================
-
-    public void OnMove(InputAction.CallbackContext context)
+    private void Start()
     {
-        Vector2 rawInput = context.ReadValue<Vector2>();
-
-        moveInput = new Vector2(
-            Mathf.Round(rawInput.x),
-            Mathf.Round(rawInput.y)
-        );
-
-        if (moveInput != Vector2.zero)
-        {
-            moveDirection = moveInput.normalized;
-        }
-    }
-
-
-    private void Update()
-    {
-        // -----------------------------------------------------
-        // PLAYER ROTATION
-        // -----------------------------------------------------
-
-        if (!isDashing && moveInput != Vector2.zero)
-        {
-            moveDirection = moveInput.normalized;
-
-            float angle =
-                Mathf.Atan2(moveDirection.y, moveDirection.x)
-                * Mathf.Rad2Deg;
-
-            visual.rotation =
-                Quaternion.Euler(0f, 0f, angle + 90f);
-
-            firePoint.rotation =
-                Quaternion.Euler(0f, 0f, angle + 90f);
-        }
-
-
-        // -----------------------------------------------------
-        // TIMERS
-        // -----------------------------------------------------
-
-        if (isDashing)
-        {
-            dashTimer -= Time.deltaTime;
-
-            if (dashTimer <= 0f)
-                isDashing = false;
-        }
-
-        if (fireCooldownTimer > 0f)
-            fireCooldownTimer -= Time.deltaTime;
-
-        if (dashCooldownTimer > 0f)
-            dashCooldownTimer -= Time.deltaTime;
-    }
-
-
-    // =========================================================
-    // MANUAL PHYSICS
-    // =========================================================
-
-    private void FixedUpdate()
-    {
-        float dt = Time.fixedDeltaTime;
-
-        if (isDashing)
-        {
-            CalculateDashPhysics(dt);
-        }
-        else
-        {
-            CalculateMovementPhysics(dt);
-        }
-
-        // -----------------------------------------------------
-        // POSITION EQUATION
-        //
-        // x(new) = x(old) + velocity * time
-        // -----------------------------------------------------
-
-        Vector2 newPosition =
-            rb.position + velocity * dt;
-
-        rb.MovePosition(newPosition);
-    }
-
-
-    private void CalculateMovementPhysics(float dt)
-    {
-        // If the player is providing input, accelerate the ship
-        // in that direction.
-        if (moveInput != Vector2.zero)
-        {
-            Vector2 direction = moveInput.normalized;
-
-            // v(new) = v(old) + acceleration * time
-            velocity += direction * acceleration * dt;
-
-            // Limit the ship to its maximum movement speed.
-            if (velocity.magnitude > stats.MoveSpeed)
-            {
-                velocity = velocity.normalized * stats.MoveSpeed;
-            }
-        }
-
-        // If there is NO input, do nothing.
-        //
-        // The ship keeps its existing velocity because there is
-        // no force/acceleration acting against its movement.
-    }
-
-
-    private void CalculateDashPhysics(float dt)
-    {
-        // During a dash we directly calculate the desired
-        // velocity from direction and dash speed.
-        //
-        // velocity = direction * speed
-
+        /*
+         * Give the ship an initial velocity so it starts
+         * drifting immediately.
+         */
         velocity =
-            dashDirection * stats.DashSpeed;
+            moveDirection.normalized *
+            initialSpeed;
+
+
+        UpdateMomentum();
+
+
+        RotateVisual(
+            moveDirection
+        );
     }
 
 
-    // =========================================================
-    // SHOOTING
-    // =========================================================
+    // ============================================================
+    // INPUT
+    // ============================================================
 
-    public void OnShoot(InputAction.CallbackContext context)
+    public void OnMove(
+        InputAction.CallbackContext context)
     {
-        if (!context.performed) return;
-        if (fireCooldownTimer > 0f) return;
+        Vector2 rawInput =
+            context.ReadValue<Vector2>();
+
+
+        /*
+         * Round input so keyboard/controller directions
+         * behave consistently.
+         */
+        moveInput =
+            new Vector2(
+                Mathf.Round(rawInput.x),
+                Mathf.Round(rawInput.y)
+            );
+
+
+        if (moveInput.sqrMagnitude > 0.001f)
+        {
+            moveDirection =
+                moveInput.normalized;
+        }
+    }
+
+
+    public void OnFire(InputAction.CallbackContext context)
+    {
+
+        
+
+        if (!context.performed)
+            return;
 
         Shoot();
 
-        fireCooldownTimer = stats.FireCooldown;
+
+        fireCooldownTimer =
+            stats.FireCooldown;
     }
 
 
-    private void Shoot()
+    public void OnDash(
+        InputAction.CallbackContext context)
     {
-        if (bulletPrefab == null || firePoint == null)
+        if (!context.performed)
             return;
 
-        Vector3 mouseWorldPos =
-            Camera.main.ScreenToWorldPoint(
-                Mouse.current.position.ReadValue()
-            );
 
-        mouseWorldPos.z = 0f;
+        if (dashCooldownTimer > 0f)
+            return;
 
-        Vector2 shootDirection =
-            (mouseWorldPos - transform.position).normalized;
-
-        GameObject bullet = Instantiate(
-            bulletPrefab,
-            firePoint.position,
-            firePoint.rotation,
-            projectileParent
-        );
-
-        Projectile projectile =
-            bullet.GetComponent<Projectile>();
-
-        if (projectile != null)
-        {
-            projectile.Initialize(shootDirection);
-        }
-    }
-
-
-    // =========================================================
-    // DASH
-    // =========================================================
-
-    public void OnDash(InputAction.CallbackContext context)
-    {
-        if (!context.performed) return;
-        if (dashCooldownTimer > 0f) return;
-        if (isDashing) return;
 
         Dash();
     }
 
 
+    // ============================================================
+    // UPDATE
+    // ============================================================
+
+    private void Update()
+    {
+        if (moveInput.sqrMagnitude > 0.001f)
+        {
+            RotateVisual(
+                moveInput.normalized
+            );
+        }
+
+
+        if (fireCooldownTimer > 0f)
+        {
+            fireCooldownTimer -=
+                Time.deltaTime;
+        }
+
+
+        if (dashCooldownTimer > 0f)
+        {
+            dashCooldownTimer -=
+                Time.deltaTime;
+        }
+    }
+
+
+    // ============================================================
+    // PHYSICS UPDATE
+    // ============================================================
+
+    private void FixedUpdate()
+    {
+        float deltaTime =
+            Time.fixedDeltaTime;
+
+
+        /*
+         * Start with any forces added by external objects,
+         * such as planets.
+         */
+        netForce =
+            pendingExternalForce;
+
+
+        pendingExternalForce =
+            Vector2.zero;
+
+
+        CalculateThrust();
+
+
+        IntegratePhysics(
+            deltaTime
+        );
+    }
+
+
+    // ============================================================
+    // THRUST
+    // ============================================================
+
+    private void CalculateThrust()
+    {
+        if (moveInput.sqrMagnitude <= 0.001f)
+            return;
+
+
+        /*
+         * Player input controls THRUST,
+         * not velocity.
+         */
+        Vector2 thrust =
+            moveInput.normalized *
+            thrustForce;
+
+
+        AddForce(
+            thrust
+        );
+    }
+
+
+    // ============================================================
+    // FORCE
+    // ============================================================
+
+    private void AddForce(
+        Vector2 force)
+    {
+        netForce += force;
+    }
+
+
+    /*
+     * Used by planets, gravity wells, explosions,
+     * tractor beams, etc.
+     */
+    public void AddExternalForce(
+        Vector2 force)
+    {
+        pendingExternalForce += force;
+    }
+
+
+    // ============================================================
+    // IMPULSE
+    // ============================================================
+
+    public void ApplyImpulse(
+        Vector2 impulse)
+    {
+        float safeMass =
+            Mathf.Max(
+                mass,
+                0.001f
+            );
+
+
+        /*
+         * Impulse:
+         *
+         * J = Δp
+         *
+         * Δv = J / m
+         */
+        velocity +=
+            impulse /
+            safeMass;
+
+
+        /*
+         * Even impulses respect our gameplay speed limit.
+         */
+        velocity =
+            Vector2.ClampMagnitude(
+                velocity,
+                maxSpeed
+            );
+
+
+        UpdateMomentum();
+    }
+
+
+    // ============================================================
+    // PHYSICS INTEGRATION
+    // ============================================================
+
+    private void IntegratePhysics(
+        float deltaTime)
+    {
+        float safeMass =
+            Mathf.Max(
+                mass,
+                0.001f
+            );
+
+
+        // --------------------------------------------------------
+        // ACCELERATION
+        // --------------------------------------------------------
+        //
+        // F = ma
+        //
+        // a = F / m
+        // --------------------------------------------------------
+
+        acceleration =
+            netForce /
+            safeMass;
+
+
+        /*
+         * Safety/gameplay acceleration limit.
+         *
+         * This is especially important once several forces
+         * can affect the ship simultaneously.
+         */
+        acceleration =
+            Vector2.ClampMagnitude(
+                acceleration,
+                maxAcceleration
+            );
+
+
+        // --------------------------------------------------------
+        // VELOCITY
+        // --------------------------------------------------------
+        //
+        // v(new) = v(old) + aΔt
+        // --------------------------------------------------------
+
+        velocity +=
+            acceleration *
+            deltaTime;
+
+
+        /*
+         * Maximum ship speed.
+         *
+         * The ship still has inertia and momentum,
+         * but thrust cannot accelerate it forever.
+         */
+        velocity =
+            Vector2.ClampMagnitude(
+                velocity,
+                maxSpeed
+            );
+
+
+        // --------------------------------------------------------
+        // MOMENTUM
+        // --------------------------------------------------------
+        //
+        // p = mv
+        // --------------------------------------------------------
+
+        UpdateMomentum();
+
+
+        // --------------------------------------------------------
+        // POSITION
+        // --------------------------------------------------------
+        //
+        // x(new) = x(old) + vΔt
+        // --------------------------------------------------------
+
+        Vector2 newPosition =
+            rb.position +
+            velocity *
+            deltaTime;
+
+
+        rb.MovePosition(
+            newPosition
+        );
+    }
+
+
+    // ============================================================
+    // MOMENTUM
+    // ============================================================
+
+    private void UpdateMomentum()
+    {
+        momentum =
+            mass *
+            velocity;
+    }
+
+
+    // ============================================================
+    // DASH
+    // ============================================================
+
     private void Dash()
     {
-        isDashing = true;
+        Vector2 dashDirection;
 
-        dashTimer = stats.DashDuration;
-        dashCooldownTimer = stats.DashCooldown;
 
-        if (moveInput != Vector2.zero)
+        if (moveInput.sqrMagnitude > 0.001f)
         {
-            dashDirection = moveInput.normalized;
+            dashDirection =
+                moveInput.normalized;
         }
         else
         {
-            dashDirection = moveDirection;
+            dashDirection =
+                moveDirection.normalized;
         }
+
+
+        /*
+         * Dash is an impulse rather than directly replacing
+         * the player's velocity.
+         */
+        Vector2 dashImpulse =
+            dashDirection *
+            stats.DashSpeed *
+            mass;
+
+
+        ApplyImpulse(
+            dashImpulse
+        );
+
+
+        dashCooldownTimer =
+            stats.DashCooldown;
+    }
+
+
+    // ============================================================
+    // SHOOTING
+    // ============================================================
+
+    private void Shoot()
+    {
+    
+        // ============================================================
+        // AIM
+        // ============================================================
+
+        Vector2 mouseScreenPosition =
+            Mouse.current.position.ReadValue();
+
+
+        Vector3 mouseWorldPosition =
+            Camera.main.ScreenToWorldPoint(
+                mouseScreenPosition
+            );
+
+
+        Vector2 shootDirection =
+            (
+                (Vector2)mouseWorldPosition -
+                (Vector2)firePoint.position
+            ).normalized;
+
+
+        // ============================================================
+        // SPAWN
+        // ============================================================
+
+        GameObject projectileObject =
+            Instantiate(
+                bulletPrefab,
+                firePoint.position,
+                Quaternion.identity,
+                projectileParent
+            );
+
+
+
+
+        // ============================================================
+        // PROJECTILE COMPONENT
+        // ============================================================
+
+        Projectile projectile =
+            projectileObject
+            .GetComponent<Projectile>();
+
+
+
+
+        projectile.Initialize(
+            shootDirection
+        );
+
+
+    }
+
+
+    // ============================================================
+    // VISUAL ROTATION
+    // ============================================================
+
+    private void RotateVisual(
+        Vector2 direction)
+    {
+        if (direction.sqrMagnitude <= 0.001f)
+            return;
+
+
+        float angle =
+            Mathf.Atan2(
+                direction.y,
+                direction.x
+            ) *
+            Mathf.Rad2Deg;
+
+
+        Quaternion rotation =
+            Quaternion.Euler(
+                0f,
+                0f,
+                angle + 90f
+            );
+
+
+        if (visual != null)
+        {
+            visual.rotation =
+                rotation;
+        }
+
+
+        if (firePoint != null)
+        {
+            firePoint.rotation =
+                rotation;
+        }
+    }
+
+
+    // ============================================================
+    // PUBLIC PHYSICS DATA
+    // ============================================================
+
+    public Vector2 GetVelocity()
+    {
+        return velocity;
+    }
+
+
+    public Vector2 GetAcceleration()
+    {
+        return acceleration;
+    }
+
+
+    public Vector2 GetMomentum()
+    {
+        return momentum;
+    }
+
+
+    public float GetMass()
+    {
+        return mass;
+    }
+
+
+    public float GetMaxSpeed()
+    {
+        return maxSpeed;
     }
 }

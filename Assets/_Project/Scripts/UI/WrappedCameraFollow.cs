@@ -5,55 +5,115 @@ public class WrappedCameraFollow : MonoBehaviour
     [SerializeField] private Transform player;
     [SerializeField] private BoxCollider2D wrapBounds;
 
-    private Vector2 previousWrapPosition;
-    private Vector3 continuousPosition;
-    private bool initialized = false;
+    [SerializeField] private float followSpeed = 10f;
 
-    private float minX, maxX, minY, maxY;
-    private float width, height;
+    private float width;
+    private float height;
+
+    private float cameraZ;
+
+    private Vector2 previousPlayerPosition;
+
+    private bool initialized;
+
 
     private void Start()
     {
-        if (player == null || wrapBounds) return;
+        if (player == null || wrapBounds == null)
+        {
+            Debug.LogError(
+                "WrappedCameraFollow requires Player and Wrap Bounds."
+            );
 
-        Bounds b = wrapBounds.bounds;
-        minX = b.min.x;
-        minY = b.min.y;
-        maxX = b.max.x;
-        maxY = b.max.y;
+            enabled = false;
+            return;
+        }
 
-        width = maxX - minX;
-        height = maxY - minY;
+        Bounds bounds = wrapBounds.bounds;
 
-        previousWrapPosition = player.position;
-        continuousPosition = player.position;
-        transform.position = continuousPosition;
+        width =
+            bounds.max.x -
+            bounds.min.x;
+
+        height =
+            bounds.max.y -
+            bounds.min.y;
+
+        cameraZ = transform.position.z;
+
+        previousPlayerPosition =
+            player.position;
+
+        SnapToPlayer();
 
         initialized = true;
     }
 
+
     private void LateUpdate()
     {
-        if (!initialized) return;
+        if (!initialized)
+            return;
 
-        Vector2 currentWrappedPosition = player.position;
-        Vector2 delta = currentWrappedPosition - previousWrapPosition;
 
-        // Wrap-aware shortest x distance
-        if (delta.x > width * 0.5f)
-            delta.x -= width;
-        else if (delta.x < -width * 0.5f)
-            delta.x += width;
+        Vector2 playerPosition =
+            player.position;
 
-        // Wrap-aware shortest y distance
-        if (delta.y > height * 0.5f)
-            delta.y -= height;
-        else if (delta.y < -height * 0.5f) 
-            delta.y += height;
 
-        continuousPosition += (Vector3)delta;
-        transform.position = continuousPosition;
+        // Check whether the player wrapped.
+        float xDifference =
+            playerPosition.x -
+            previousPlayerPosition.x;
 
-        previousWrapPosition = currentWrappedPosition;
+        float yDifference =
+            playerPosition.y -
+            previousPlayerPosition.y;
+
+
+        bool wrapped =
+            Mathf.Abs(xDifference) > width * 0.5f ||
+            Mathf.Abs(yDifference) > height * 0.5f;
+
+
+        /*
+         * If the player wrapped, immediately move the camera
+         * to them instead of interpolating across the map.
+         */
+        if (wrapped)
+        {
+            SnapToPlayer();
+        }
+        else
+        {
+            Vector3 targetPosition =
+                new Vector3(
+                    playerPosition.x,
+                    playerPosition.y,
+                    cameraZ
+                );
+
+
+            transform.position =
+                Vector3.Lerp(
+                    transform.position,
+                    targetPosition,
+                    followSpeed * Time.deltaTime
+                );
+        }
+
+
+        previousPlayerPosition =
+            playerPosition;
+    }
+
+
+    private void SnapToPlayer()
+    {
+        transform.position =
+            new Vector3(
+                player.position.x,
+                player.position.y,
+                cameraZ
+            );
     }
 }

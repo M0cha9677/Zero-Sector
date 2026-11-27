@@ -150,7 +150,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 16
+  spritePixelsToUnits: 128
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -388,7 +388,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SpaceShooterAssetPack_Ships 2_8
+      name: ChaserLeader
       rect:
         serializedVersion: 2
         x: 73
@@ -976,6 +976,7 @@ TextureImporter:
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       ChaserDrone: 1789744279
+      ChaserLeader: 1015522046
       SpaceShooterAssetPack_Ships 2_0: -1642156097
       SpaceShooterAssetPack_Ships 2_1: -806779622
       SpaceShooterAssetPack_Ships 2_10: -1372044620
@@ -1007,7 +1008,6 @@ TextureImporter:
       SpaceShooterAssetPack_Ships 2_4: -1962522301
       SpaceShooterAssetPack_Ships 2_5: -1971437987
       SpaceShooterAssetPack_Ships 2_7: 739455188
-      SpaceShooterAssetPack_Ships 2_8: 1015522046
       SpaceShooterAssetPack_Ships 2_9: 2052633346
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
