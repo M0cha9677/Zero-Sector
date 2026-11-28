@@ -308,10 +308,10 @@ MonoBehaviour:
   detectionRadius: 10
   loseTargetRadius: 14
   cruiseSpeed: 2.5
-  attackSpeed: 4.8
-  maximumFlightSpeed: 12
-  maximumThrust: 10
-  maximumAcceleration: 16
+  attackSpeed: 8.8
+  maximumFlightSpeed: 17
+  maximumThrust: 12
+  maximumAcceleration: 17
   velocityResponseTime: 0.35
   turnSpeed: 240
   spriteRotationOffset: 90

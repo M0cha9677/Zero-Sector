@@ -1,0 +1,580 @@
+fileFormatVersion: 2
+guid: e0bb8981a27008641b84bac251fbff83
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8217399393418684289
+    second: MinimapSpritesheet_0
+  - first:
+      213: -4284540466136919839
+    second: MinimapSpritesheet_1
+  - first:
+      213: -20413806218467153
+    second: MinimapSpritesheet_2
+  - first:
+      213: -4379434779320746175
+    second: MinimapSpritesheet_3
+  - first:
+      213: 5975939491539967217
+    second: MinimapSpritesheet_4
+  - first:
+      213: -7105102826393648189
+    second: MinimapSpritesheet_5
+  - first:
+      213: 9121952841469385269
+    second: MinimapSpritesheet_6
+  - first:
+      213: -3649618922587591280
+    second: MinimapSpritesheet_7
+  - first:
+      213: 2622317253767793097
+    second: MinimapSpritesheet_8
+  - first:
+      213: -3378738362194223173
+    second: MinimapSpritesheet_9
+  - first:
+      213: -1914093329521115827
+    second: MinimapSpritesheet_10
+  - first:
+      213: -4930846917627045632
+    second: MinimapSpritesheet_11
+  - first:
+      213: 6183519489509543782
+    second: MinimapSpritesheet_12
+  - first:
+      213: 751913685638040724
+    second: MinimapSpritesheet_13
+  - first:
+      213: 7011201647231279643
+    second: MinimapSpritesheet_14
+  - first:
+      213: -7006344253418430991
+    second: MinimapSpritesheet_15
+  - first:
+      213: 1188076845703316670
+    second: MinimapSpritesheet_16
+  - first:
+      213: 5149097981156168351
+    second: MinimapSpritesheet_17
+  - first:
+      213: -8296734026768531524
+    second: MinimapSpritesheet_18
+  - first:
+      213: -1935223909289980859
+    second: MinimapSpritesheet_19
+  - first:
+      213: -4735712447757658764
+    second: MinimapSpritesheet_20
+  - first:
+      213: -7802691032135506855
+    second: MinimapSpritesheet_21
+  - first:
+      213: 5619543201957570544
+    second: MinimapSpritesheet_22
+  - first:
+      213: -7094484297014826859
+    second: MinimapSpritesheet_23
+  - first:
+      213: 5423443242888717595
+    second: MinimapSpritesheet_24
+  - first:
+      213: 7899174310575671597
+    second: MinimapSpritesheet_25
+  - first:
+      213: 6794133416161688915
+    second: MinimapSpritesheet_26
+  - first:
+      213: 8050764627617863074
+    second: MinimapSpritesheet_27
+  - first:
+      213: 7112022309419521404
+    second: MinimapSpritesheet_28
+  - first:
+      213: 3990624198509423462
+    second: MinimapSpritesheet_29
+  - first:
+      213: -6232542790115726055
+    second: MinimapSpritesheet_30
+  - first:
+      213: -6745559464891348455
+    second: MinimapSpritesheet_31
+  - first:
+      213: 2651849831853997637
+    second: MinimapSpritesheet_32
+  - first:
+      213: -521439669004007808
+    second: MinimapSpritesheet_33
+  - first:
+      213: -4825633205432368610
+    second: MinimapSpritesheet_34
+  - first:
+      213: 1226153730752343711
+    second: MinimapSpritesheet_35
+  - first:
+      213: 4918792860821553144
+    second: MinimapSpritesheet_36
+  - first:
+      213: -6339540180744983236
+    second: MinimapSpritesheet_37
+  - first:
+      213: 901555941746063849
+    second: MinimapSpritesheet_38
+  - first:
+      213: 2190128257600661196
+    second: MinimapSpritesheet_39
+  - first:
+      213: -3171907147266811493
+    second: MinimapSpritesheet_40
+  - first:
+      213: 1501459540677868950
+    second: MinimapSpritesheet_41
+  - first:
+      213: -3077726204911189118
+    second: MinimapSpritesheet_42
+  - first:
+      213: 2340519457070916876
+    second: MinimapSpritesheet_43
+  - first:
+      213: -4909396107042318725
+    second: MinimapSpritesheet_44
+  - first:
+      213: -2687184147914735091
+    second: MinimapSpritesheet_45
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Icon_Chaser
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 750
+        width: 234
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c3ce24bf9a956d90800000000000000
+      internalID: -7105102826393648189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icon_Leader
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 756
+        width: 215
+        height: 220
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53ad5a577cfa79e70800000000000000
+      internalID: 9121952841469385269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icon_Interceptor
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 746
+        width: 174
+        height: 243
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c9053f06a7546420800000000000000
+      internalID: 2622317253767793097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icon_Player
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 751
+        width: 225
+        height: 225
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66fcbe9c63640d550800000000000000
+      internalID: 6183519489509543782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icon_Turret
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 420
+        width: 260
+        height: 247
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54c8de59b14b425e0800000000000000
+      internalID: -1935223909289980859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icon_Sentinel
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 421
+        width: 226
+        height: 245
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4755201ae9e574eb0800000000000000
+      internalID: -4735712447757658764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icon_Objective
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 420
+        width: 239
+        height: 245
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f764a0c4c0acfd40800000000000000
+      internalID: 5619543201957570544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icon_Asteroid
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 93
+        width: 235
+        height: 234
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59828dbbe145b8d90800000000000000
+      internalID: -7094484297014826859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icon_GravityWell
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 97
+        width: 237
+        height: 235
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2901c01f218f9d60800000000000000
+      internalID: 7899174310575671597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icon_HealthPickup
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 92
+        width: 256
+        height: 246
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35dbdea585c994e50800000000000000
+      internalID: 6794133416161688915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icon_Waypoint
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 98
+        width: 220
+        height: 232
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c759a9bfb9af2b260800000000000000
+      internalID: 7112022309419521404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Icon_Exit
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 434
+        width: 247
+        height: 215
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66b6b38b09b816730800000000000000
+      internalID: 3990624198509423462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 803a5d61268b4834cbcc79a84faa7989
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Icon_Asteroid: -7094484297014826859
+      Icon_Chaser: -7105102826393648189
+      Icon_Exit: 3990624198509423462
+      Icon_GravityWell: 7899174310575671597
+      Icon_HealthPickup: 6794133416161688915
+      Icon_Interceptor: 2622317253767793097
+      Icon_Leader: 9121952841469385269
+      Icon_Objective: 5619543201957570544
+      Icon_Player: 6183519489509543782
+      Icon_Sentinel: -4735712447757658764
+      Icon_Turret: -1935223909289980859
+      Icon_Waypoint: 7112022309419521404
+      MinimapSpritesheet_0: 8217399393418684289
+      MinimapSpritesheet_1: -4284540466136919839
+      MinimapSpritesheet_10: -1914093329521115827
+      MinimapSpritesheet_11: -4930846917627045632
+      MinimapSpritesheet_13: 751913685638040724
+      MinimapSpritesheet_14: 7011201647231279643
+      MinimapSpritesheet_15: -7006344253418430991
+      MinimapSpritesheet_16: 1188076845703316670
+      MinimapSpritesheet_17: 5149097981156168351
+      MinimapSpritesheet_18: -8296734026768531524
+      MinimapSpritesheet_2: -20413806218467153
+      MinimapSpritesheet_21: -7802691032135506855
+      MinimapSpritesheet_24: 5423443242888717595
+      MinimapSpritesheet_27: 8050764627617863074
+      MinimapSpritesheet_3: -4379434779320746175
+      MinimapSpritesheet_30: -6232542790115726055
+      MinimapSpritesheet_31: -6745559464891348455
+      MinimapSpritesheet_32: 2651849831853997637
+      MinimapSpritesheet_33: -521439669004007808
+      MinimapSpritesheet_34: -4825633205432368610
+      MinimapSpritesheet_35: 1226153730752343711
+      MinimapSpritesheet_36: 4918792860821553144
+      MinimapSpritesheet_37: -6339540180744983236
+      MinimapSpritesheet_38: 901555941746063849
+      MinimapSpritesheet_39: 2190128257600661196
+      MinimapSpritesheet_4: 5975939491539967217
+      MinimapSpritesheet_40: -3171907147266811493
+      MinimapSpritesheet_41: 1501459540677868950
+      MinimapSpritesheet_42: -3077726204911189118
+      MinimapSpritesheet_43: 2340519457070916876
+      MinimapSpritesheet_44: -4909396107042318725
+      MinimapSpritesheet_45: -2687184147914735091
+      MinimapSpritesheet_7: -3649618922587591280
+      MinimapSpritesheet_9: -3378738362194223173
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
