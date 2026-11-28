@@ -1,24 +1,45 @@
+using System.Collections;
 using UnityEngine;
 
 public class DestroyAfterParticle : MonoBehaviour
 {
-    private ParticleSystem ps;
+    private ParticleSystem[] particles;
 
     private void Awake()
     {
-        ps = GetComponent<ParticleSystem>();
+        // Retrieve all child particle systems.
+        particles = GetComponentsInChildren<ParticleSystem>();
     }
 
-    private void Start()
+    private IEnumerator Start()
     {
-        if (ps == null)
+        // Start every particle system.
+        foreach (ParticleSystem particle in particles)
         {
-            Destroy(gameObject);
-            return;
+            particle.Play(false);
         }
 
-        float totalLifetime = ps.main.duration + ps.main.startLifetime.constantMax;
+        yield return null;
 
-        Destroy(gameObject, totalLifetime);
+        // Wait until all particle systems have finished.
+        while (ParticlesAreAlive())
+        {
+            yield return null;
+        }
+
+        Destroy(gameObject);
+    }
+
+    private bool ParticlesAreAlive()
+    {
+        foreach (ParticleSystem particle in particles)
+        {
+            if (particle != null && particle.IsAlive(false))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

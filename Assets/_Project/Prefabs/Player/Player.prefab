@@ -9940,10 +9940,10 @@ MonoBehaviour:
   bulletPrefab: {fileID: 4857867978529002617, guid: b102b630c7a67824e9a7d03e37217ffd, type: 3}
   projectileParent: {fileID: 0}
   mass: 1
-  thrustForce: 2
-  initialSpeed: 1.5
-  maxAcceleration: 7
-  maxSpeed: 7
+  thrustForce: 4
+  initialSpeed: 3
+  maxAcceleration: 14
+  maxSpeed: 14
 --- !u!114 &5941069271044157231
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10034,8 +10034,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea8c5d9b50065be478ddebb118822486, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
-  moveSpeed: 1
-  dashSpeed: 4
+  moveSpeed: 3
+  dashSpeed: 8
   dashDuration: 0.15
   dashCooldown: 1
   maxHealth: 10

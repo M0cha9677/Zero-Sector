@@ -1681,6 +1681,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cb7fb1e93fa7b44cabfcc09cc077ddd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreManager
+  currentScore: 0
 --- !u!1 &1740296911
 GameObject:
   m_ObjectHideFlags: 0
@@ -2145,6 +2146,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 602242059}
     m_Modifications:
+    - target: {fileID: 984560803320764552, guid: a0eef5e19b934c4499861b124795e665, type: 3}
+      propertyPath: InitialModule.startSize.scalar
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 984560803320764552, guid: a0eef5e19b934c4499861b124795e665, type: 3}
+      propertyPath: InitialModule.startSize.minScalar
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 3944443369332409386, guid: a0eef5e19b934c4499861b124795e665, type: 3}
       propertyPath: m_SortingLayer
       value: 6
@@ -2157,6 +2166,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: e947164d2a21fb9409414836041ffdce, type: 2}
+    - target: {fileID: 4480627151099351112, guid: a0eef5e19b934c4499861b124795e665, type: 3}
+      propertyPath: InitialModule.startSize.scalar
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4480627151099351112, guid: a0eef5e19b934c4499861b124795e665, type: 3}
+      propertyPath: InitialModule.startSize.minScalar
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 5067023703351380577, guid: a0eef5e19b934c4499861b124795e665, type: 3}
       propertyPath: m_SortingLayer
       value: 6

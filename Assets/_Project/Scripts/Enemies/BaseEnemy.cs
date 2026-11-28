@@ -222,6 +222,11 @@ public abstract class BaseEnemy : MonoBehaviour
             );
         }
 
+        if (ScoreManager.Instance != null)
+        {
+            ScoreManager.Instance.AddScore(scoreValue);
+        }
+
 
         Destroy(
             gameObject
